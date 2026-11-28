@@ -229,6 +229,8 @@
  #fit:not(:has(#hud:not(.hidden))) #stageTag, body:has(#title:not(.hidden)) #stageTag, body:has(#select:not(.hidden)) #stageTag{display:none;}
  #logoMain{color:#2B2B2B !important;text-shadow:0 0 3px #FBF6EE,0 0 4px #FBF6EE,0 0 8px #FBF6EE !important;-webkit-text-stroke:0 !important;font-family:'Poor Story',sans-serif !important;}
  #logoTop{color:#2B2B2B !important;text-shadow:none !important;}
+ @keyframes pinBounce{0%,100%{transform:translateY(0)}45%{transform:translateY(-7px)}60%{transform:translateY(0)}72%{transform:translateY(-2px)}}
+ @media (prefers-reduced-motion:no-preference){ .stPin:not(.locked):not(.done) .pn{animation:pinBounce 1.6s ease-in-out infinite;} #stageTag{animation:suiPop .5s ease-out both;} }
 </style>
 </head>
 <body>
