@@ -196,6 +196,13 @@
   #result .sui-cta { order:-1; flex:0 0 100%; } /* 결과 화면 공통 틀: 주황 버튼은 한 줄을 다 쓰고 맨 위, 알약은 그 아래 */
 </style>
 <link rel="stylesheet" href="https://pang861209-rgb.github.io/somsom-city/ui/somsom-ui.css">   <!-- 솜솜 UI: 여섯 게임 공통 판 밖 모양 (허브) -->
+<style id="sbTitle">/* 동화책 장면 (2026-11-28) */
+ #result,#pause{background:linear-gradient(#F3EBDD 0 74%, #8A7A66 74% calc(74% + 2px), #E6D7C1 calc(74% + 2px)) !important;}
+ #resultChar{background:#fff;border:2px solid #2B2B2B;padding:10px 10px 26px;transform:rotate(-3deg);}
+ #resultChar img{background:#F3EBDD;}
+ #titleBottom .sui-prop img{height:34px;}
+ #titleBottom{background:#E6D7C1 !important;border-top:2px solid #8A7A66 !important;box-shadow:none !important;}
+</style>
 </head>
 <body>
 <div id="fit"><div id="app">
@@ -250,11 +257,11 @@
       <div id="logoSub">대나무숲에서 꼬릿 구름이 흘러온다!</div>
     </div>
     <div id="titleBottom">
-      <button id="startBtn" class="sui-cta" disabled>불러오는 중...</button>
+      <button id="startBtn" class="sui-cta sui-post" disabled>불러오는 중...</button>
       <div id="titleRow">
         <button id="haptBtn" class="sui-pill sui-sm ghostBtn hidden"></button>
         <button id="cbBtn" class="sui-pill sui-sm ghostBtn hidden"></button>
-        <button id="bgmBtn" class="sui-pill sui-sm ghostBtn" aria-label="솜솜시티 노래 켜기·끄기">🎵 노래</button>
+        <button id="bgmBtn" class="sui-pill sui-sm ghostBtn" data-prop="radio" aria-label="솜솜시티 노래 켜기·끄기">🎵 노래</button>
       </div>
       <span id="verTag">GAME 04 · 당근빌라 방범대</span>
     </div>
@@ -271,10 +278,10 @@
     </div>
     <div id="stageList" style="display:flex; flex-direction:column; gap:8px; width:100%; align-items:center; max-height:400px; overflow-y:auto;"></div>
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:center;">
-      <button id="lobbyBtn" class="sui-pill">주민 강화</button>
-      <button id="shopBtn" class="sui-pill">유물 상점</button>
-      <button id="dexBtn" class="sui-pill">케미 도감</button>
-      <button id="selRankBtn" class="sui-pill">🏆 순위</button>
+      <button id="lobbyBtn" class="sui-pill" data-prop="rosette">주민 강화</button>
+      <button id="shopBtn" class="sui-pill" data-prop="sack">유물 상점</button>
+      <button id="dexBtn" class="sui-pill" data-prop="book">케미 도감</button>
+      <button id="selRankBtn" class="sui-pill" data-prop="trophy">🏆 순위</button>
       <span class="tag">🔘 <b id="selBtnN">0</b></span>
     </div>
     <button id="selBack" class="sui-pill">← 뒤로</button>
@@ -323,7 +330,7 @@
     <div id="resultChar"></div>
     <div class="sub" id="resSub"></div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
-      <button id="retryBtn" class="sui-pill">🔁 한 판 더</button>
+      <button id="retryBtn" class="sui-pill">한 판 더</button>
       <button id="nextBtn" class="sui-cta primary">다음 스테이지</button>
       <button id="listBtn" class="sui-pill">목록</button>
       <button id="shareBtn" class="sui-pill">📸 자랑하기</button>
@@ -332,6 +339,7 @@
   </div>
 
   <div id="pause" class="screen hidden">
+    <img class="sui-tea" src="https://pang861209-rgb.github.io/somsom-city/assets/sb/tea.webp" alt="">
     <h1>잠깐 쉬는 중</h1>
     <div style="display:flex; flex-direction:column; gap:8px; width:230px;">
       <button id="resumeBtn" class="sui-cta primary">이어하기</button>
@@ -2220,5 +2228,6 @@ ready.then(loadSheets).then(()=>{
     && ['pause','shareModal'].every(id=>{ const e=document.getElementById(id); return !e || e.classList.contains('hidden'); });
     h.classList.toggle('off', !on); };
   tick(); setInterval(tick, 250); })();</script>
+<script src="https://pang861209-rgb.github.io/somsom-city/ui/somsom-ui.js"></script>
 </body>
 </html>
