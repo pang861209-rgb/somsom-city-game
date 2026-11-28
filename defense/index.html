@@ -1339,7 +1339,7 @@ async function showWeekLb(){
     const bestBy={}; for(const r of rows)bestBy[r.n]=Math.max(bestBy[r.n]||0,r.s);
     const top=Object.entries(bestBy).map(([n,s])=>({n,s})).sort((a,b2)=>b2.s-a.s).slice(0,10);
     box.innerHTML=top.length?top.map((r,i)=>`<div class="lobRow" style="padding:7px 12px;"><span style="width:24px; font-weight:800; color:#b06a2a;">${i+1}</span><span class="li"><div class="ln">${r.n}</div></span><b style="color:#5a4a3a;">${r.s}W</b></div>`).join('')
-      :'<div class="sub">아직 이번 주 기록이 없어요 — 첫 주인공이 되어보세요!</div>';
+      :'<img class="sui-empty" src="../assets/defense/empty.webp" alt=""><div class="sub">아직 이번 주 기록이 없어요 — 첫 주인공이 되어보세요!</div>';
   }catch(e){ box.innerHTML='<div class="sub">순위를 불러오지 못했어요 (오프라인?)</div>'; }
 }
 $('wlbBack').onclick=showSelect;
@@ -1400,7 +1400,7 @@ async function renderStageLb(){
   const keys=lbKeys(lbTab,m), rk=lbRank(rows,keys), sum=keys.length>1;
   box.innerHTML=note+(rk.length?rk.slice(0,30).map((r,i)=>`<div class="lbRow${r.me?' me':''}"><span class="rk">${i<3?['🥇','🥈','🥉'][i]:i+1}</span>`
       +`<span class="nm">${escH(r.n)}${r.me&&!myName()?' (이름 없음)':''}<small>등급 ${r.g}${sum?` · ${r.c}/${keys.length} 스테이지`:''}</small></span><b>${r.s.toLocaleString()}</b></div>`).join('')
-    :'<div class="sub">아직 기록이 없어요 — 스테이지를 막아내면 첫 이름이 올라가요!</div>'); }
+    :'<img class="sui-empty" src="../assets/defense/empty.webp" alt=""><div class="sub">아직 기록이 없어요 — 스테이지를 막아내면 첫 이름이 올라가요!</div>'); }
 $('slbNameOk').onclick=async()=>{ const v=$('slbNameIn').value.trim().slice(0,8);
   if(!v||/[\/]/.test(v)){ SFX.deny(); return; }
   localStorage.setItem('somsom_name',v); SFX.coin(); await lbSubmit(); lbCache.t=0; renderStageLb(); };
