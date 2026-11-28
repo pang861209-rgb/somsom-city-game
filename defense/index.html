@@ -12,17 +12,17 @@
   :root { --ink:#2B2B2B; --ink2:#2B2B2B; --paper:#FBF6EE; --card:#FFFFFF; --cream:#FFFCF7;
     --line:rgba(43,43,43,.22); --txt:#2B2B2B; --mut:#6E6862; --cta:#F6858B; --cta-d:#2B2B2B; --amber:#C98A14;
     --shdw:0 3px 0 rgba(124,74,45,.18); }
-  body { background:#FBF6EE; font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif; display:flex; justify-content:center; align-items:center; min-height:100vh; }
+  body { background:#FBF6EE; font-family:'Poor Story','Gowun Dodum','Apple SD Gothic Neo','Noto Sans KR',sans-serif; display:flex; justify-content:center; align-items:center; min-height:100vh; min-height:100dvh; overflow:hidden; }
   #fit { position:relative; width:420px; height:752px; } /* 뷰포트 맞춤 스케일 래퍼 (JS가 크기 지정) */
   #app { width:420px; height:752px; position:relative; background:#fdfbf5; border-radius:12px; overflow:hidden; user-select:none; transform-origin:0 0; }
-  canvas { position:absolute; left:0; top:80px; width:100%; height:520px; display:block; }
+  canvas { position:absolute; left:0; top:calc(80px + var(--e,0px) / 2); width:100%; height:520px; display:block; }
   button { border:2px solid rgba(124,74,45,.35); background:var(--cream); border-radius:12px; font-family:inherit; font-weight:800; color:var(--txt); box-shadow:var(--shdw); cursor:pointer; }
   button:active { transform:translateY(3px); box-shadow:none; }
   button:disabled { opacity:.55; box-shadow:none; transform:translateY(3px); cursor:default; }
   .primary { background:var(--cta) !important; border-color:var(--cta-d) !important; color:#4a2416 !important; box-shadow:0 4px 0 var(--cta-d) !important; }
   .primary:active { transform:translateY(4px); box-shadow:none !important; }
 
-  #hud { position:absolute; left:0; top:0; width:100%; height:80px; padding:10px 10px 0; display:flex; align-items:flex-start; gap:6px; z-index:5;
+  #hud { position:absolute; left:0; top:0; width:100%; height:calc(80px + var(--e,0px) / 2); padding:calc(10px + var(--e,0px) / 2) 10px 0; display:flex; align-items:flex-start; gap:6px; z-index:5;
     background:#FFFCF7; border-bottom:2px solid #2B2B2B; }
   .pill { display:flex; align-items:center; gap:5px; font-size:12px; font-weight:800; color:#2B2B2B; background:#FFFFFF; border:1.5px solid #2B2B2B; border-radius:20px; padding:7px 12px; white-space:nowrap; }
   .pill img { width:16px; height:16px; object-fit:contain; }
@@ -60,10 +60,10 @@
   .confetti { position:absolute; top:-14px; width:10px; height:14px; border-radius:3px; animation:confFall 2.8s ease-in forwards; pointer-events:none; z-index:30; }
   @keyframes confFall { to { transform:translateY(760px) rotate(560deg); opacity:.15; } }
   #resultChar { font-size:13px; color:var(--txt); background:var(--cream); border:2px solid var(--line); border-radius:14px; padding:9px 15px; max-width:300px; line-height:1.6; box-shadow:var(--shdw); }
-  #waveInfo { position:absolute; left:10px; top:52px; font-size:11px; font-weight:700; color:#2B2B2B; background:#FFFCF7; border:1px solid #2B2B2B; border-radius:20px; padding:4px 12px; z-index:5; }
+  #waveInfo { position:absolute; left:10px; top:calc(52px + var(--e,0px) / 2); font-size:11px; font-weight:700; color:#2B2B2B; background:#FFFCF7; border:1px solid #2B2B2B; border-radius:20px; padding:4px 12px; z-index:5; }
 
   /* 액션 바: 필드(80~600px) 아래 전용 띠 — 필드 위에 떠 있던 웨이브/필살기 버튼을 여기로 (필드 가림 0) */
-  #actbar { position:absolute; left:0; top:600px; width:100%; height:56px; display:flex; align-items:center; gap:6px; padding:0 6px; z-index:6;
+  #actbar { position:absolute; left:0; top:calc(600px + var(--e,0px) / 2); width:100%; height:56px; display:flex; align-items:center; gap:6px; padding:0 6px; z-index:6;
     background:#FFFCF7; border-top:2px solid #2B2B2B; }
   #skills { display:flex; gap:3px; flex:1; min-width:0; justify-content:flex-end; flex-wrap:nowrap; }
   .skillBtn { padding:8px 12px; font-size:11px; font-weight:800; border-radius:20px; background:#FFFCF7; color:#2B2B2B; border:1.5px solid #2B2B2B; box-shadow:0 3px 8px rgba(40,20,12,.3); }
@@ -77,7 +77,7 @@
   .skillBtn:active { transform:none; background:rgba(90,47,28,.9); }
   .skillBtn:disabled { transform:none; background:#F3ECDF; }
 
-  #dock { position:absolute; left:0; bottom:0; width:100%; height:96px; background:#FFFCF7; border-top:2px solid #2B2B2B; padding:8px 8px; display:flex; gap:6px; align-items:center; z-index:5; }
+  #dock { position:absolute; left:0; bottom:0; width:100%; height:calc(96px + var(--e,0px) / 2); background:#FFFCF7; border-top:2px solid #2B2B2B; padding:8px 8px; display:flex; gap:6px; align-items:center; z-index:5; }
   #cards { display:flex; gap:5px; flex:1; justify-content:center; min-width:0; }
   .card { flex:1 1 0; min-width:0; max-width:60px; height:76px; border:2px solid rgba(124,74,45,.4); border-radius:12px; background:var(--cream); box-shadow:0 3px 0 rgba(20,10,6,.5); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0; cursor:pointer; }
   .card.sel { border-color:var(--cta); border-width:2.5px; background:#fff3dd; transform:translateY(-4px); box-shadow:0 0 0 2px rgba(255,179,92,.35), 0 4px 0 rgba(20,10,6,.5); }
@@ -169,7 +169,7 @@
   .lobRow button { padding:8px 10px; font-size:11px; white-space:nowrap; background:#fdf1d9; }
   .lobRow button.max { background:var(--cta); border-color:var(--cta-d); color:#4a2416; box-shadow:0 3px 0 var(--cta-d); }
 
-  #popup { position:absolute; left:24px; right:24px; bottom:164px; background:#FFFCF7; border:1.5px solid rgba(255,239,216,.28); border-radius:16px; box-shadow:0 8px 22px rgba(30,15,8,.45); padding:12px 14px; z-index:10; }
+  #popup { position:absolute; left:24px; right:24px; bottom:calc(164px + var(--e,0px) / 2); background:#FFFCF7; border:1.5px solid rgba(255,239,216,.28); border-radius:16px; box-shadow:0 8px 22px rgba(30,15,8,.45); padding:12px 14px; z-index:10; }
   #popup .row { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
   #popup .nm { font-weight:800; font-size:15px; color:#2B2B2B; }
   #popup .st { font-size:11.5px; color:#e2c9a8; line-height:1.5; flex:1; }
@@ -201,7 +201,13 @@
  #resultChar{background:#fff;border:2px solid #2B2B2B;padding:10px 10px 26px;transform:rotate(-3deg);}
  #resultChar img{background:#F3EBDD;}
  #titleBottom .sui-prop img{height:34px;}
+ #heroBg{top:auto !important;bottom:-20px !important;width:100% !important;height:auto !important;} /* 그림 폭 그대로(양옆 안 잘림), 아래 찻길은 바닥 뒤로 */
+ #title{background:#DCBBBE !important;} #app{border-radius:0 !important;}
  #titleBottom{background:#E6D7C1 !important;border-top:2px solid #8A7A66 !important;box-shadow:none !important;}
+ .screen:not(#title) h1{background:none !important;border:none !important;box-shadow:none !important;font-family:'Poor Story',sans-serif !important;font-size:30px !important;font-weight:700 !important;padding:0 !important;color:#2B2B2B !important;}
+ .screen:not(#title) [class*="Row"]{box-shadow:none !important;border-color:#2B2B2B !important;border-width:1.8px !important;}
+ #dock .card{max-width:calc(60px + var(--e,0px) / 7) !important;height:calc(76px + var(--e,0px) / 6) !important;}
+ #pause .sui-tea{margin-bottom:-4px;}
 </style>
 </head>
 <body>
@@ -362,8 +368,13 @@
 <script src="../../somsom-city/assets/bgm.js" data-btn="#bgmBtn" data-vol="0.35"></script>
 <script>
 // 뷰포트 맞춤: 앱(420×752)을 화면에 맞게 균일 축소 — 작은 폰에서 스크롤·찌그러짐 없이 전체가 보이게
-function fitApp(){ const s=Math.min(1,window.innerWidth/420,(window.innerHeight-8)/752); const f=document.getElementById('fit');
-  f.style.width=(420*s)+'px'; f.style.height=(752*s)+'px'; document.getElementById('app').style.transform=`scale(${s})`; }
+function fitApp(){ // 폰 비율에 맞춰 앱 높이를 늘려(752~940) 위아래 빈 띠 없이 화면을 꽉 채운다. 놀이판(420×520)은 그대로, 남는 높이는 위 HUD와 아래 카드 칸이 나눠 갖는다
+  const iw=window.innerWidth, ih=window.innerHeight;
+  const AH=Math.max(752,Math.min(940,Math.round(420*ih/iw))), s=Math.min(1.25,iw/420,ih/AH);
+  const f=document.getElementById('fit'), a=document.getElementById('app');
+  a.style.height=AH+'px'; a.style.setProperty('--e',(AH-752)+'px');
+  f.style.width=(420*s)+'px'; f.style.height=(AH*s)+'px'; a.style.transform=`scale(${s})`;
+  a.style.borderRadius=(Math.abs(420*s-iw)<2&&Math.abs(AH*s-ih)<2)?'0':''; }
 fitApp(); addEventListener('resize',fitApp); addEventListener('orientationchange',()=>setTimeout(fitApp,60));
 'use strict';
 // ============ 기획서 v0.3 데이터 (선언형) ============
