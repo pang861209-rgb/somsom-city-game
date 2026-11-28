@@ -299,6 +299,7 @@
     </div>
     <div id="stageList" style="display:flex; flex-direction:column; gap:8px; width:100%; align-items:center; max-height:400px; overflow-y:auto;"></div>
     <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; justify-content:center;">
+      <button id="howBtn" class="sui-pill" data-prop="board">방법</button>
       <button id="lobbyBtn" class="sui-pill" data-prop="rosette">주민 강화</button>
       <button id="shopBtn" class="sui-pill" data-prop="sack">유물 상점</button>
       <button id="dexBtn" class="sui-pill" data-prop="book">케미 도감</button>
@@ -345,6 +346,12 @@
     <button id="lobbyBack" class="sui-pill">← 뒤로</button>
   </div>
 
+  <div id="howScr" class="screen hidden"><div class="sui-note" style="padding:16px 16px 18px;width:min(360px,92%);display:flex;flex-direction:column;align-items:center;gap:8px;">
+    <h1>이렇게 놀아요</h1>
+    <div class="sui-how"><img src="../assets/defense/how.webp" alt=""><div class="cap"><span>주민 카드를 길가에</span><span>꼬릿 구름 쫓아내기</span><span>당근빌라를 지켜요</span></div></div>
+    <div style="font-size:13px;line-height:1.7;text-align:left;color:#2B2B2B">도토리로 주민을 놓고, 놓은 주민을 누르면 <b>강화·옮기기·팔기</b>를 할 수 있어요. 이웃한 두 주민은 <b>케미</b>가 생겨요. 준비가 되면 <b>웨이브 시작</b>!</div>
+    <button id="howClose" class="sui-cta">알겠어요</button>
+  </div></div>
   <div id="result" class="screen hidden">
     <div id="stars"></div>
     <h1 id="resTitle"></h1>
@@ -1440,6 +1447,8 @@ function showLobby(){
     box.appendChild(el);
   }
 }
+$('howBtn').onclick=()=>{ $('select').classList.add('hidden'); $('howScr').classList.remove('hidden'); };
+$('howClose').onclick=()=>{ $('howScr').classList.add('hidden'); $('select').classList.remove('hidden'); };
 $('lobbyBtn').onclick=()=>{ ac(); showLobby(); };
 $('lobbyBack').onclick=showSelect;
 function showDex(){
@@ -2261,7 +2270,7 @@ ready.then(loadSheets).then(()=>{
 });
 </script>
 <script>/* ← 홈: 메뉴 화면이 하나라도 보이면 늘 왼쪽 위, 놀이 중·일시정지·자랑하기엔 숨김 (여섯 게임 공통 규칙) */
-(function(){ const M=['title','select','stagelb','weeklb','shop','dex','lobby','result'], h=document.getElementById('hubLink');
+(function(){ const M=['title','select','stagelb','weeklb','shop','dex','lobby','result','howScr'], h=document.getElementById('hubLink');
   const tick=()=>{ const on=M.some(id=>{ const e=document.getElementById(id); return e && !e.classList.contains('hidden'); })
     && ['pause','shareModal'].every(id=>{ const e=document.getElementById(id); return !e || e.classList.contains('hidden'); });
     h.classList.toggle('off', !on); const bb=document.getElementById('bgmBtn'); if(bb) bb.style.display = on ? '' : 'none'; };
