@@ -1045,7 +1045,7 @@ function endWave(){
   ui.waveBtn.textContent=`바로 시작 (+${SKIP_BONUS})`; ui.waveBtn.classList.remove('hidden'); updHud();
 }
 function finish(win){
-  { const sn=document.getElementById('resSnap'); if(sn) sn.style.display = win ? '' : 'none'; }
+  { const sn=document.getElementById('resSnap'); if(sn){ sn.querySelector('.scene').src='../assets/defense/scene_'+(win?'result':'lose')+'.webp'; sn.classList.toggle('new', !!win); } }   // 이기면 배웅하는 한 컷, 지면 냄새에 지친 한 컷
   if(state==='RESULT')return; // 같은 프레임 중복 호출 방지 (plays 이중 집계 버그)
   state='RESULT';
   // 나이테존: 출전 주민 누적 판수
