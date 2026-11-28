@@ -209,6 +209,10 @@
  #dock .card{max-width:calc(60px + var(--e,0px) / 7) !important;height:calc(76px + var(--e,0px) / 6) !important;}
  #pause .sui-tea{margin-bottom:-4px;}
  #dock{background:#FDF5D7 url(../assets/defense/dock_bg.webp) center bottom / 100% auto no-repeat !important;align-items:flex-end !important;padding-bottom:14px !important;} /* 카드 = 나무 카운터 위에 올려 둔 주민 카드 */
+ #hud #pauseBtn{order:99;margin-left:auto;} /* 일시정지 = 오른쪽 위 (여섯 게임 공통) */
+ #bgmBtn{position:fixed !important;top:calc(4px + env(safe-area-inset-top)) !important;left:calc(70px + env(safe-area-inset-left)) !important;z-index:60;width:44px !important;height:38px !important;padding:0 !important;
+   background:url(https://pang861209-rgb.github.io/somsom-city/assets/sb/radio.webp) center/contain no-repeat !important;border:none !important;box-shadow:none !important;} /* 노래 = ← 홈 옆 라디오 (여섯 게임 공통) */
+ #bgmBtn.off{filter:grayscale(.7) opacity(.7);text-decoration:none;}
 </style>
 </head>
 <body>
@@ -248,6 +252,7 @@
   </div>
 
   <a id="hubLink" class="homeBtn" href="https://pang861209-rgb.github.io/somsom-city/" title="솜솜시티 홈">← 홈</a>
+  <button id="bgmBtn" aria-label="솜솜시티 노래 켜기·끄기"></button>
   <div id="title" class="screen">
     <img id="heroBg" src="../assets/defense/title_hero.png" onerror="this.style.display='none'" alt="">
     <div id="heroLeaves" aria-hidden="true">
@@ -268,7 +273,6 @@
       <div id="titleRow">
         <button id="haptBtn" class="sui-pill sui-sm ghostBtn hidden"></button>
         <button id="cbBtn" class="sui-pill sui-sm ghostBtn hidden"></button>
-        <button id="bgmBtn" class="sui-pill sui-sm ghostBtn" data-prop="radio" aria-label="솜솜시티 노래 켜기·끄기">🎵 노래</button>
       </div>
       <span id="verTag">GAME 04 · 당근빌라 방범대</span>
     </div>
@@ -345,18 +349,19 @@
     </div>
   </div>
 
-  <div id="pause" class="screen hidden">
+  <div id="pause" class="screen hidden"><div class="sui-note" style="padding:18px 22px 20px;display:flex;flex-direction:column;align-items:center;gap:8px;">
     <img class="sui-tea" src="https://pang861209-rgb.github.io/somsom-city/assets/sb/tea.webp" alt="">
     <h1>잠깐 쉬는 중</h1>
+    <div class="sub" style="margin:-4px 0 6px">기록은 그대로 있어요</div>
     <div style="display:flex; flex-direction:column; gap:8px; width:230px;">
       <button id="resumeBtn" class="sui-cta primary">이어하기</button>
       <button id="pMute" class="sui-pill"></button>
       <button id="pHapt" class="sui-pill"></button>
       <button id="pCb" class="sui-pill"></button>
-      <button id="endBtn" class="sui-pill">🏁 여기까지 끝내기 (기록 저장)</button>
-      <button id="quitBtn" class="sui-pill">그만하기 (기록 없음)</button>
+      <button id="endBtn" class="sui-pill">여기서 끝내기</button>
+      <button id="quitBtn" class="sui-pill sui-sm">기록 없이 나가기</button>
     </div>
-  </div>
+  </div></div>
 
   <div id="shareModal" class="screen hidden" style="gap:10px;">
     <img id="shareImg" alt="자랑 카드" style="width:78%; border-radius:14px; border:2px solid rgba(255,239,216,.5); box-shadow:0 10px 26px rgba(0,0,0,.45);">
@@ -1232,8 +1237,10 @@ $('autoBtn').onclick=()=>{ autoW=!autoW; $('autoBtn').classList.toggle('on',auto
 $('startBtn').onclick=()=>{ ac(); $('title').classList.add('hidden'); showSelect(); };
 // 일시정지 메뉴 (설정 포함)
 let pausePrev=null;
-function updPause(){ $('pMute').textContent=`🔊 사운드 ${AU.mute?'끔':'켬'}`;
+function updPause(){ $('pMute').textContent=AU.mute?'🔇 소리 끔':'🔊 소리 켬';
   $('pHapt').textContent=`📳 진동 ${SAVE.hapt?'켬':'끔'}`; $('pCb').textContent=`👁 색약 보조 ${SAVE.cb?'켬':'끔'}`; }
+// 화면을 벗어나면(전화·앱 전환) 저절로 잠깐 쉬기 — 여섯 게임 공통
+document.addEventListener('visibilitychange',()=>{ if(document.hidden&&(state==='WAVE'||state==='PREP'))$('pauseBtn').onclick(); });
 $('pauseBtn').onclick=()=>{ if(state!=='WAVE'&&state!=='PREP')return;
   pausePrev=state; state='PAUSE'; updPause(); hidePopup(); $('pause').classList.remove('hidden'); };
 $('resumeBtn').onclick=()=>{ $('pause').classList.add('hidden'); state=pausePrev||'PREP'; };
@@ -2238,7 +2245,7 @@ ready.then(loadSheets).then(()=>{
 (function(){ const M=['title','select','stagelb','weeklb','shop','dex','lobby','result'], h=document.getElementById('hubLink');
   const tick=()=>{ const on=M.some(id=>{ const e=document.getElementById(id); return e && !e.classList.contains('hidden'); })
     && ['pause','shareModal'].every(id=>{ const e=document.getElementById(id); return !e || e.classList.contains('hidden'); });
-    h.classList.toggle('off', !on); };
+    h.classList.toggle('off', !on); const bb=document.getElementById('bgmBtn'); if(bb) bb.style.display = on ? '' : 'none'; };
   tick(); setInterval(tick, 250); })();</script>
 <script src="https://pang861209-rgb.github.io/somsom-city/ui/somsom-ui.js"></script>
 </body>
